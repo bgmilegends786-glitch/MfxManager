@@ -1,4 +1,8 @@
+<<<<<<< HEAD
+import type { AuthOptions } from "next-auth";
+=======
 import type { NextAuthOptions } from "next-auth";
+>>>>>>> 80339d7 (fix discord oauth checks)
 import DiscordProvider from "next-auth/providers/discord";
 
 export const authOptions: NextAuthOptions = {
@@ -14,8 +18,11 @@ export const authOptions: NextAuthOptions = {
       },
       token: "https://discord.com/api/oauth2/token",
       userinfo: "https://discord.com/api/users/@me",
+<<<<<<< HEAD
+=======
       checks: ["state"],
       idToken: false,
+>>>>>>> 80339d7 (fix discord oauth checks)
     }),
   ],
   callbacks: {
