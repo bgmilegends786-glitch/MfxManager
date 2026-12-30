@@ -1,41 +1,43 @@
-<<<<<<< HEAD
-import type { AuthOptions } from "next-auth";
-=======
-import type { NextAuthOptions } from "next-auth";
->>>>>>> 80339d7 (fix discord oauth checks)
-import DiscordProvider from "next-auth/providers/discord";
+/**
+ * ╔══════════════════════════════════════════════════════════════════╗
+ * ║                                                                  ║
+ * ║   ░█▀▀░█▀█░█▀▄░█▀▀░█░█   ░█▀▄░█▀▀░█░█░█▀▀                     ║
+ * ║   ░█░░░█░█░█░█░█▀▀░▄▀▄   ░█░█░█▀▀░▀▄▀░▀▀█                     ║
+ * ║   ░▀▀▀░▀▀▀░▀▀░░▀▀▀░▀░▀   ░▀▀░░▀▀▀░░▀░░▀▀▀                     ║
+ * ║                                                                  ║
+ * ║           © 2026 CodeX Devs — All Rights Reserved               ║
+ * ║                                                                  ║
+ * ║   discord  ──  https://discord.gg/codexdev                      ║
+ * ║   youtube  ──  https://youtube.com/@CodeXDevs                   ║
+ * ║   github   ──  https://github.com/RayExo                        ║
+ * ║                                                                  ║
+ * ╚══════════════════════════════════════════════════════════════════╝
+ */
 
-export const authOptions: NextAuthOptions = {
-  secret: process.env.NEXTAUTH_SECRET,
-  session: { strategy: "jwt" },
+import DiscordProvider from "next-auth/providers/discord";
+import { AuthOptions } from "next-auth";
+
+export const authOptions: AuthOptions = {
   providers: [
     DiscordProvider({
-      clientId: process.env.DISCORD_CLIENT_ID ?? "",
-      clientSecret: process.env.DISCORD_CLIENT_SECRET ?? "",
-      authorization: {
-        url: "https://discord.com/api/oauth2/authorize",
-        params: { scope: "identify guilds" },
-      },
-      token: "https://discord.com/api/oauth2/token",
-      userinfo: "https://discord.com/api/users/@me",
-<<<<<<< HEAD
-=======
-      checks: ["state"],
-      idToken: false,
->>>>>>> 80339d7 (fix discord oauth checks)
+      clientId: process.env.DISCORD_CLIENT_ID || "",
+      clientSecret: process.env.DISCORD_CLIENT_SECRET || "",
+      authorization: { params: { scope: "identify guilds" } },
     }),
   ],
   callbacks: {
     async jwt({ token, account }) {
-      if (account?.access_token) {
+      if (account) {
         token.accessToken = account.access_token;
       }
       return token;
     },
     async session({ session, token }) {
       if (session.user) {
-        (session.user as { id?: string }).id = token.sub;
-        (session as { accessToken?: unknown }).accessToken = token.accessToken;
+        // @ts-ignore
+        session.user.id = token.sub;
+        // @ts-ignore
+        session.accessToken = token.accessToken;
       }
       return session;
     },
